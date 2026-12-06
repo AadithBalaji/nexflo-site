@@ -1509,3 +1509,81 @@ main section.pk-hero, main section.pk-band, main section.est, main section.cmp {
   transform: translate3d(calc(var(--mx) - 360px), calc(var(--my) - 360px), 0); transition: opacity .6s ease; }
 .hero-fx.on .hfx-lit, .hero-fx.on .hfx-glow { opacity: 1; }
 @media (max-width: 640px) { .hfx-dots { background-size: 18px 18px; background-position: 9px 9px; } }
+
+/* =====================================================================
+   Depth: one light source, from above
+   Clouds and cards are a little brighter at the top, with a thin highlight on their top edge and a short,
+   crisp shadow underneath, so they read as objects rather than flat fills. No large soft glows.
+   ===================================================================== */
+
+/* Clouds: lit from above. Pixel stops, so every cloud gets the same light near its top whatever its size. */
+.arc { background: linear-gradient(180deg, #3D8EFF 0, #0D6EFD 200px, #0060EE 520px, #0055DA 1100px); }
+/* Behind the two big clouds, a lighter copy sits 2px higher: a rim of light along their top edge. */
+.arc.arc-rim { background: rgba(150,196,255,.6); margin-top: -2px; }
+.tf-cloud { background: linear-gradient(180deg, #3D8EFF 0, #0D6EFD 160px, #0058E2 100%); }
+.vis-blue { background: linear-gradient(180deg, #2F86FF 0%, #006BFD 35%, #005CE4 100%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.22); }
+.s-accent.sec-panel { background: linear-gradient(180deg, #2F86FF 0, #006BFD 160px, #005CE4 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); }
+
+/* Cards: on dark, a faint top-lit gradient, a highlight on the top edge and a short shadow below. */
+:is(.card, .feature, .tile-box, .tf-side, .prow, .form-card, .vs, .bk-grid) {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0) 120px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 0 rgba(0,0,0,.3), 0 12px 24px -16px rgba(0,0,0,.8);
+}
+/* On light gray sections: white cards with a soft contact shadow instead. */
+.s-light :is(.card, .feature, .tile-box, .tf-side, .prow, .form-card) {
+  background-image: none;
+  box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 12px 24px -18px rgba(16,24,40,.28);
+}
+/* Product cards sitting on the blue hero cloud: a blue-tinted shadow so they float on it. */
+.products-stage .tile-box { box-shadow: 0 1px 2px rgba(0,30,110,.14), 0 22px 36px -22px rgba(0,25,100,.7); }
+
+/* Product visuals on a stage. The Walmart example window hangs over the cloud edge into the next section
+   (overlap is the strongest depth cue), and on browsers that support scroll-driven animation it, and the
+   product pages' "How it works" diagram, start tilted back slightly and straighten as they scroll in. */
+.demo-stage .demo { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 2px 0 rgba(0,0,0,.25), 0 34px 60px -34px rgba(0,10,40,.75); }
+.demo-s.stage-over { overflow: visible; }
+.demo-s.stage-over .demo-stage { z-index: 4; margin-bottom: -240px; }
+main .demo-s.stage-over + section { padding-top: 172px; }
+@media (max-width: 960px) { main .demo-s.stage-over + section { padding-top: 156px; } }
+@media (max-width: 640px) {
+  .demo-s.stage-over .demo-stage { margin-bottom: -138px; }
+  main .demo-s.stage-over + section { padding-top: 94px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .demo-stage .demo, .tf-sec .tf { transform-origin: 50% 100%; animation: stageIn linear both; animation-timeline: view(); animation-range: entry 5% cover 42%; }
+    @keyframes stageIn { from { transform: perspective(1600px) rotateX(13deg) scale(.95) translateY(24px); } to { transform: none; } }
+  }
+}
+
+/* ---- The same light, everywhere it applies ----
+   Every cloud, blue panel, solid blue button or icon, card and code window gets the treatment above, so
+   the depth reads the same on every page. Pricing's ruled frames stay flat by design. */
+
+/* Blue panels: inner pages' closing box, lit like the support and security panels */
+.cta2 .cta2-box { background: linear-gradient(180deg, #2F86FF 0, #006BFD 160px, #005CE4 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 24px 44px -30px rgba(0,30,110,.8); }
+/* The small product clouds on the home page cards, lit in each product's colour */
+.tile-box[class*="p-"] .t-cloud, .tile-box[class*="p-"] .t-art.soon .t-cloud {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ps) 70%, #fff) 0%, var(--ps) 55%, color-mix(in srgb, var(--ps) 85%, #000) 100%); }
+/* Solid blue buttons and icon squares: a touch of light on top */
+:is(.btn-primary, .icon, .prow-num) { background-image: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 75%); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); }
+.btn-primary:hover, .p-scope .feature .icon { background-image: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 75%); }
+
+/* More cards: notices, product diagram feature strips, Pricing's estimator mock-up */
+:is(.notice, .tf-feats, .est-mock) {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0) 120px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 0 rgba(0,0,0,.3), 0 12px 24px -16px rgba(0,0,0,.8);
+}
+.s-light :is(.notice, .tf-feats) { background-image: none; box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 12px 24px -18px rgba(16,24,40,.28); }
+/* White format lists sitting on the product diagram's blue cloud: blue-tinted shadow, like the home cards */
+.tf-engine .tf-list { box-shadow: 0 1px 2px rgba(0,30,110,.14), 0 16px 28px -18px rgba(0,25,100,.6); }
+
+/* Code windows everywhere (product pages, guides) sit up off the page like the home example */
+.code { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 2px 0 rgba(0,0,0,.25), 0 24px 44px -28px rgba(0,10,40,.7); }
+
+/* Each product page's "Example" demo is staged like the home example and the diagram */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .translate { transform-origin: 50% 100%; animation: stageIn linear both; animation-timeline: view(); animation-range: entry 5% cover 42%; }
+  }
+}

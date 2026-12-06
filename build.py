@@ -465,7 +465,7 @@ def page_hero(title, lead, eyebrow="", crumbs=None, actions="", badge=""):
         crumb = '<div class="breadcrumbs">' + " / ".join(
             f'<a href="{h}">{t}</a>' if h else t for t, h in crumbs) + "</div>"
     eb = f'<span class="eyebrow">{eyebrow}</span>' if eyebrow else ""
-    return f'''<section class="page-hero">{HERO_FX}<div class="arc ph-arc"></div><div class="container">
+    return f'''<section class="page-hero">{HERO_FX}<div class="arc ph-arc arc-rim" aria-hidden="true"></div><div class="arc ph-arc"></div><div class="container">
   {crumb}<div class="row" style="gap:14px;margin-bottom:6px">{eb}{badge}</div>
   <h1>{title}</h1><p class="lead">{lead}</p>
   {f'<div class="actions">{actions}</div>' if actions else ""}
@@ -1082,7 +1082,7 @@ def home():
     <p class="sub">NexFlo translates between your partners' formats and yours, and checks every document against that partner's rules, so it doesn't come back rejected.</p>
     {signup_inline("home-hero", button="Book Demo")}
     <p class="hero-note">New to EDI? It's the standard way companies send orders, invoices and claims to each other. NexFlo handles it for you. <a href="what-is-edi.html">Learn more</a></p>
-    <div class="hero-stage products-stage" id="products"><div class="arc hero-circle"></div>
+    <div class="hero-stage products-stage" id="products"><div class="arc hero-circle arc-rim" aria-hidden="true"></div><div class="arc hero-circle"></div>
       <div class="section-head center s-accent"><h2>Which documents do you send?</h2>
         <p class="lead">Pick the product that handles them. All three are in development and run on the same translation engine, so what you learn in one carries over.</p></div>
       <div class="s-light">{product_tiles()}</div>
@@ -1093,7 +1093,7 @@ def home():
 
 {versus()}
 
-<section class="demo-s s-light sec-tight edge-bottom edge-to-dark"><div class="container">
+<section class="demo-s s-light sec-tight edge-bottom edge-to-dark stage-over"><div class="container">
   <div class="section-head center"><span class="label">Example</span><h2>A Walmart order, in plain data</h2></div>
   <div class="demo-stage">{hero_demo()}</div>
 </div></section>
@@ -1124,6 +1124,7 @@ def home():
 </div></div></section>
 
 <section class="cta-s edge-bottom">
+  <div class="arc cta-circle arc-rim" data-arc="0.8" aria-hidden="true"></div>
   <div class="arc cta-circle" data-arc="0.8"></div>
   <div class="container cta-in">
     <h2>Has a retailer or insurer asked you for EDI?</h2>
