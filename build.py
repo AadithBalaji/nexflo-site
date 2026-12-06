@@ -454,13 +454,18 @@ def signup_inline(source, dark=False, button="Get early access", product=""):
 <p class="inline-success">✓ You're on the list. We'll be in touch from {SALES}.</p>'''
 
 
+# Dot grid and cursor glow behind the home hero and the inner page headers (styles: .hero-fx; motion.js: [data-hero-fx]).
+HERO_FX = ('<div class="hero-fx" data-hero-fx aria-hidden="true"><div class="hfx-dots"></div>'
+           '<div class="hfx-dots hfx-lit"></div><div class="hfx-glow"></div></div>')
+
+
 def page_hero(title, lead, eyebrow="", crumbs=None, actions="", badge=""):
     crumb = ""
     if crumbs:
         crumb = '<div class="breadcrumbs">' + " / ".join(
             f'<a href="{h}">{t}</a>' if h else t for t, h in crumbs) + "</div>"
     eb = f'<span class="eyebrow">{eyebrow}</span>' if eyebrow else ""
-    return f'''<section class="page-hero"><div class="arc ph-arc"></div><div class="container">
+    return f'''<section class="page-hero">{HERO_FX}<div class="arc ph-arc"></div><div class="container">
   {crumb}<div class="row" style="gap:14px;margin-bottom:6px">{eb}{badge}</div>
   <h1>{title}</h1><p class="lead">{lead}</p>
   {f'<div class="actions">{actions}</div>' if actions else ""}
@@ -1070,6 +1075,7 @@ def home():
 </div>'''
     return f'''
 <section class="hero-s edge-bottom">
+  {HERO_FX}
   {hero_background()}
   <div class="container">
     <h1>{title}</h1>
@@ -1476,7 +1482,7 @@ def pricing():
     est_fields = "".join(f'<div class="est-field"><span>{l}</span><b>{v}</b><i style="--v:{w}%"></i></div>'
                          for l, v, w in (("Trading partners", "12", 30), ("Documents per month", "2,500", 46), ("What you pay today", "$ · · ·", 62)))
 
-    return f'''<section class="pk-hero"><div class="container">
+    return f'''<section class="pk-hero">{HERO_FX}<div class="container">
   <div class="breadcrumbs"><a href="index.html">Home</a> / Pricing</div>
   <h1>Monthly packages, sized to your volume.</h1>
   <p class="lead">Every product comes in two packages. Prices are being set now, so there are no numbers here yet.</p>
@@ -1575,7 +1581,7 @@ def resources():
 def article(slug, title, desc, meta, body):
     @page(slug, title, desc, "resources")
     def _():
-        return f'''<section class="page-hero"><div class="container article">
+        return f'''<section class="page-hero">{HERO_FX}<div class="container article">
   <div class="breadcrumbs"><a href="resources.html">Resources</a> / Guides</div>
   <h1 style="font-size:clamp(2rem,4vw,3rem)">{title}</h1><p class="lead">{desc}</p><p class="meta">{meta}</p>
 </div></section>
@@ -1747,7 +1753,7 @@ def demo():
     checks = "".join(f'<label class="pf-check"><input type="checkbox" name="product" value="{p}"><span>{p}'
                      f'{f" <small>{status[p]}</small>" if p in status else ""}</span></label>' for p in PRODUCT_OPTS)
     return f'''
-<section class="bk"><div class="container"><div class="bk-grid">
+<section class="bk">{HERO_FX}<div class="container"><div class="bk-grid">
   <form class="bk-form" data-form="Consultation request" data-to="{SALES}">
     <p class="bk-got" data-got hidden>✓ We've got your email and will be in touch within one business day. Add a few details below so we can prepare, or leave it there.</p>
     {HONEYPOT}
@@ -1810,7 +1816,7 @@ def early_access():
 
 @page("portal.html", "Customer portal", "The NexFlo Cloud customer portal is coming soon.")
 def portal():
-    return f'''<div class="portal-wrap"><div class="container"><div class="portal-card form-card" style="margin:0 auto">
+    return f'''<div class="portal-wrap">{HERO_FX}<div class="container"><div class="portal-card form-card" style="margin:0 auto">
   <img src="assets/cloud-icon.png" alt="" width="88" height="55" style="margin:0 auto 20px">
   <span class="badge badge-soon">Coming soon</span>
   <h1 style="font-size:2rem;margin-top:14px">Customer portal coming soon</h1>
@@ -1826,7 +1832,7 @@ LEGAL_NOTE = ('<div class="notice" style="margin-bottom:32px"><div><strong>Draft
 
 @page("privacy.html", "Privacy Policy", "How NexFlo Cloud collects and uses personal information.")
 def privacy():
-    return f'''<section class="page-hero"><div class="container article"><h1 style="font-size:2.6rem">Privacy Policy</h1><p class="meta">Last updated: November 6, 2026</p></div></section>
+    return f'''<section class="page-hero">{HERO_FX}<div class="container article"><h1 style="font-size:2.6rem">Privacy Policy</h1><p class="meta">Last updated: November 6, 2026</p></div></section>
 <section style="padding-top:48px"><div class="container"><div class="article">{LEGAL_NOTE}
 <p>NexFlo Cloud ("NexFlo", "we", "us") respects your privacy. This policy explains what we collect on nexflo.cloud and how we use it.</p>
 <h2>Information we collect</h2>
@@ -1847,7 +1853,7 @@ def privacy():
 
 @page("terms.html", "Terms of Service", "Terms governing use of the NexFlo Cloud website.")
 def terms():
-    return f'''<section class="page-hero"><div class="container article"><h1 style="font-size:2.6rem">Terms of Service</h1><p class="meta">Last updated: November 6, 2026</p></div></section>
+    return f'''<section class="page-hero">{HERO_FX}<div class="container article"><h1 style="font-size:2.6rem">Terms of Service</h1><p class="meta">Last updated: November 6, 2026</p></div></section>
 <section style="padding-top:48px"><div class="container"><div class="article">{LEGAL_NOTE}
 <p>These terms govern your use of nexflo.cloud (the "Site"), operated by NexFlo Cloud. By using the Site you agree to them.</p>
 <h2>Use of the Site</h2><p>You may use the Site for lawful purposes only. Don't attempt to disrupt it, access it without authorization, or misuse its forms.</p>
@@ -1862,7 +1868,7 @@ def terms():
 
 @page("404.html", "Page not found", "This page doesn't exist.")
 def not_found():
-    return '''<div class="portal-wrap"><div class="container center"><img src="assets/cloud-icon.png" alt="" width="96" height="60" style="margin:0 auto 20px"><span class="eyebrow">404</span><h1>Lost the flow?</h1>
+    return '<div class="portal-wrap">' + HERO_FX + '''<div class="container center"><img src="assets/cloud-icon.png" alt="" width="96" height="60" style="margin:0 auto 20px"><span class="eyebrow">404</span><h1>Lost the flow?</h1>
 <p class="lead">That page doesn't exist. Let's get you back on track.</p>
 <div class="row mt-3" style="justify-content:center"><a class="btn btn-primary" href="index.html">Go home</a><a class="btn btn-secondary" href="contact.html">Contact us</a></div></div></div>'''
 

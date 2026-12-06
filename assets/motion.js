@@ -370,4 +370,41 @@
     const idx = want ? tabs.findIndex((t) => t.textContent.trim().toLowerCase() === want.toLowerCase()) : -1;
     select(idx > -1 ? idx : 0);
   });
+  /* ---- Hero dots and cursor glow: with a mouse or trackpad, a soft blue glow follows the cursor across the
+     hero (and inner page headers) and lights up the dots under it. It eases after the cursor rather than
+     snapping to it (more slowly with Reduce Motion) and fades out when the cursor leaves. Touch screens
+     get the dots only. ---- */
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll("[data-hero-fx]").forEach((fx) => {
+      const host = fx.parentElement;
+      const ease = reduce ? 0.07 : 0.15;
+      let cx = 0, cy = 0, tx = 0, ty = 0, x = 0, y = 0, raf = 0, on = false;
+      const tick = () => {
+        x += (tx - x) * ease;
+        y += (ty - y) * ease;
+        fx.style.setProperty("--mx", `${x.toFixed(1)}px`);
+        fx.style.setProperty("--my", `${y.toFixed(1)}px`);
+        raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.4 ? requestAnimationFrame(tick) : 0;
+      };
+      const aim = () => {
+        const r = host.getBoundingClientRect();
+        tx = cx - r.left;
+        ty = cy - r.top;
+        if (!raf) raf = requestAnimationFrame(tick);
+      };
+      host.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        cx = e.clientX; cy = e.clientY;
+        if (!on) { // start from the cursor, not from wherever the glow last was
+          on = true;
+          const r = host.getBoundingClientRect();
+          x = tx = cx - r.left; y = ty = cy - r.top;
+          fx.classList.add("on");
+        }
+        aim();
+      });
+      host.addEventListener("pointerleave", () => { on = false; fx.classList.remove("on"); });
+      addEventListener("scroll", () => { if (on) aim(); }, { passive: true });
+    });
+  }
 })();

@@ -1486,3 +1486,26 @@ select:-webkit-autofill, textarea:-webkit-autofill {
 }
 /* These sections pad their framed containers instead, so the frame lines run edge to edge. */
 main section.pk-hero, main section.pk-band, main section.est, main section.cmp { padding: 0; }
+
+/* ---------- Hero dots and cursor glow (home hero, inner page headers) ----------
+   A faint dot grid that fades out toward the edges. With a mouse or trackpad, a soft blue glow follows the
+   cursor (motion.js sets --mx / --my) and the dots under it light up blue. Phones get the dots only. */
+.hero-fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; --mx: -999px; --my: -999px; }
+.hfx-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(170,180,199,.2) 1px, transparent 1.4px);
+  background-size: 22px 22px; background-position: 11px 11px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 45%, #000 20%, transparent 85%);
+  mask-image: radial-gradient(ellipse 80% 90% at 50% 45%, #000 20%, transparent 85%); }
+/* The home hero is much taller (it holds the product cards), so its dots stay around the headline */
+.hero-s .hfx-dots:not(.hfx-lit) { -webkit-mask-image: radial-gradient(ellipse 75% 640px at 50% 300px, #000 25%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 640px at 50% 300px, #000 25%, transparent 80%); }
+/* Once per page, at the top: the page header, Pricing's header, Book Demo, the portal and 404. Content sits above it. */
+.bk { position: relative; overflow: hidden; }
+.bk > .container, .portal-wrap > .container { position: relative; z-index: 1; }
+.hfx-lit { background-image: radial-gradient(rgba(111,168,255,.95) 1.2px, transparent 1.7px); opacity: 0; transition: opacity .5s ease;
+  -webkit-mask-image: radial-gradient(circle 210px at var(--mx) var(--my), #000, transparent 75%);
+  mask-image: radial-gradient(circle 210px at var(--mx) var(--my), #000, transparent 75%); }
+.hfx-glow { position: absolute; left: 0; top: 0; width: 720px; height: 720px; border-radius: 50%; opacity: 0; will-change: transform;
+  background: radial-gradient(closest-side, rgba(0,107,253,.2), rgba(0,107,253,.07) 55%, transparent);
+  transform: translate3d(calc(var(--mx) - 360px), calc(var(--my) - 360px), 0); transition: opacity .6s ease; }
+.hero-fx.on .hfx-lit, .hero-fx.on .hfx-glow { opacity: 1; }
+@media (max-width: 640px) { .hfx-dots { background-size: 18px 18px; background-position: 9px 9px; } }
